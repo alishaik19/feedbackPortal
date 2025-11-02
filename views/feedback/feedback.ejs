@@ -1,0 +1,126 @@
+<% layout("layouts/boilerplate") %>
+<div class="places-container">
+  <div class="places-grid">
+    <% places.forEach(place => { %>
+    <div class="place-card">
+      <div class="card-image">
+        <img src="<%= place.image %>" alt="<%= place.name %>" />
+      </div>
+      <div class="card-content">
+        <h4 class="place-name"><%= place.name %></h4>
+        <p class="place-location"><%= place.location %></p>
+        <p class="place-desc"><%= place.desc %></p>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<div
+  class="feedback-container d-flex justify-content-center align-items-center"
+>
+  <div class="feedback-card p-4">
+    <h2 class="feedback-title text-center mb-4">Submit Your Feedback</h2>
+
+    <% if (success && success.length > 0) { %>
+    <div
+      class="alert alert-success alert-dismissible fade show text-center"
+      role="alert"
+    >
+      <%= success %>
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+      ></button>
+    </div>
+    <% } %>
+
+    <form
+      action="/submit-feedback"
+      method="POST"
+      class="feedback-form needs-validation"
+      novalidate
+    >
+      <div class="row g-2">
+        <div class="col-md-6">
+          <input
+            type="text"
+            name="name"
+            id="name"
+            class="form-control"
+            placeholder="Name"
+            required
+          />
+          <div class="invalid-feedback">Please enter your name.</div>
+          <div class="valid-feedback">Nice name!</div>
+        </div>
+        <div class="col-md-6">
+          <input
+            type="email"
+            name="email"
+            id="email"
+            class="form-control"
+            placeholder="Email"
+            required
+          />
+          <div class="invalid-feedback">Please enter a valid email.</div>
+          <div class="valid-feedback">Correct!</div>
+        </div>
+        <div class="col-md-6">
+          <input
+            type="number"
+            name="rating"
+            id="rating"
+            min="1"
+            max="5"
+            class="form-control"
+            placeholder="Rating (1-5)"
+            required
+          />
+          <div class="invalid-feedback">Please provide a rating 1-5.</div>
+          <div class="valid-feedback">Thanks!</div>
+        </div>
+        <div class="col-md-6">
+          <textarea
+            name="message"
+            id="message"
+            class="form-control"
+            rows="2"
+            placeholder="Your Feedback"
+            required
+          ></textarea>
+          <div class="invalid-feedback">Please enter your feedback.</div>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-feedback mt-3 w-100">Submit</button>
+    </form>
+
+    <!-- Admin Login -->
+    <div class="text-center mt-3">
+      <a href="/admin-login" class="btn-admin-login">Admin Login</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    "use strict";
+    const forms = document.querySelectorAll(".needs-validation");
+    Array.from(forms).forEach(function (form) {
+      form.addEventListener(
+        "submit",
+        function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add("was-validated");
+        },
+        false
+      );
+    });
+  })();
+</script>

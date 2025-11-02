@@ -1,0 +1,49 @@
+<% layout("layouts/boilerplate") %>
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">Admin Dashboard</h2>
+  <p class="text-center">Welcome, <strong><%= user.username %></strong>!</p>
+
+  <div class="text-center mb-4">
+    <a href="/admin-logout" class="btn btn-danger">Logout</a>
+  </div>
+  <% if (success && success.length > 0) { %>
+  <div
+    class="alert alert-success alert-dismissible fade show text-center"
+    role="alert"
+  >
+    <%= success %>
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="alert"
+      aria-label="Close"
+    ></button>
+  </div>
+  <% } %>
+  <h4>All Feedbacks</h4>
+  <% if (feedbacks.length > 0) { %>
+  <table class="table table-striped mt-3">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Rating</th>
+        <th>Message</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% feedbacks.forEach(fb => { %>
+      <tr>
+        <td><%= fb.name %></td>
+        <td><%= fb.email %></td>
+        <td><%= fb.rating %></td>
+        <td><%= fb.message %></td>
+      </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  <% } else { %>
+  <p>No feedback submitted yet.</p>
+  <% } %>
+</div>
